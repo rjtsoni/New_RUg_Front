@@ -1,0 +1,11 @@
+.checkout-phone { position: relative; display: grid; gap: 6px; min-width: 0; }
+.checkout-phone-row { display: flex; min-width: 0; }
+.checkout-phone-trigger { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 0 11px; border: 1px solid #dad9ce; border-right: 0; background: #f8f7f2; color: #343a30; cursor: pointer; }
+.checkout-phone .country-flag { width: 22px; height: 16px; object-fit: cover; border-radius: 2px; flex: 0 0 22px; }
+.checkout-phone-row input { min-width: 0; flex: 1; }
+.checkout-country-menu { position: absolute; top: 100%; left: 0; width: min(340px, 100%); z-index: 20; padding: 9px; border: 1px solid #dad9ce; background: #fff; box-shadow: 0 8px 22px #343a3026; }
+.checkout-country-options { max-height: 220px; overflow-y: auto; margin-top: 6px; }
+.checkout-country-options button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px; text-align: left; color: #343a30; background: transparent; border: 0; cursor: pointer; font-size: 13px; }
+.checkout-country-options button:hover, .checkout-country-options button:focus-visible, .checkout-country-options button.is-selected { background: #eef1e8; }
+.checkout-country-options button small { margin-left: auto; color: #65705c; }
+.checkout-phone-error { color: #a23428; }

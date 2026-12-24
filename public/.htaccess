@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Serve real files and directories normally (assets, favicon, etc.).
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Send client-side product, collection, and content routes to the Vite app.
+  RewriteRule ^ index.html [L]
+</IfModule>
