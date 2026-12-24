@@ -1,6 +1,7 @@
-const renderApiBase = 'https://basic-darkgray-woodcock-69.hostingersite.com/';
-const storefrontBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '' : renderApiBase);
-const customerBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000' : renderApiBase);
+const productionApiBase = 'https://basic-darkgray-woodcock-69.hostingersite.com';
+const normalizeApiBase = value => value.replace(/\/+$/, '');
+const storefrontBase = normalizeApiBase(import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '' : productionApiBase));
+const customerBase = normalizeApiBase(import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000' : productionApiBase));
 const storefrontCache = new Map();
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const recordList = value => Array.isArray(value) ? value.filter(isRecord) : [];
