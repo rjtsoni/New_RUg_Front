@@ -33,15 +33,6 @@ import './compact-collection.css';
 import './premium-browse.css';
 const money = (n, currency = 'USD') => new Intl.NumberFormat('en-US', { style: 'currency', currency: currency || 'USD', maximumFractionDigits: 2 }).format(Number(n || 0));
 const safeDecode = value => { try { return decodeURIComponent(value); } catch { return value; } };
-const hasConfiguredValue = value => {
-  if (typeof value === 'string')
-    return value.trim().length > 0;
-  if (Array.isArray(value))
-    return value.some(hasConfiguredValue);
-  if (value && typeof value === 'object')
-    return Object.values(value).some(hasConfiguredValue);
-  return false;
-};
 function StorefrontSkeleton({ brand = {}, savedCount = 0, header = null }) {
   return <div className="storefront-skeleton" aria-label="Loading storefront" aria-busy="true">
     {header || <header className="storefront-loading-header"><div className="storefront-loading-brand"><a href="/" aria-label={brand.companyName || brand.logoText || 'Store home'}>{brand.logoImage ? <img src={brand.logoImage} alt={brand.companyName || brand.logoText || 'Store logo'} /> : brand.companyName || brand.logoText || <i className="skeleton-logo" />}{brand.navCaption || brand.logoCaption || brand.shippingOffer ? <span>{brand.navCaption || brand.logoCaption || brand.shippingOffer}</span> : <i className="skeleton-tagline" />}</a></div><div className="storefront-loading-utility"><i className="skeleton-shipping" /><button type="button" aria-label="My Wishlist"><Heart size={19} /><span>My Wishlist</span>{savedCount > 0 && <b>{savedCount}</b>}</button></div></header>}
@@ -116,7 +107,6 @@ function App() {
   const [cartToast, setCartToast] = useState('');
   const [customerReady, setCustomerReady] = useState(false);
   const [storefrontReady, setStorefrontReady] = useState(false);
-  const [storefrontHasData, setStorefrontHasData] = useState(false);
   const [authIntent, setAuthIntent] = useState(null);
   const [storeProducts, setStoreProducts] = useState([]);
   const [loadedDetailProduct, setLoadedDetailProduct] = useState(null);
@@ -141,16 +131,8 @@ function App() {
       if (data.settings)
         setStoreSettings(data.settings);
       setStorePages(pagesFromApi);
-      const apiHomepage = { ...(pagesFromApi.find(page => page.key === 'home') || {}), ...(data.settings?.homepage || {}) };
-      const heroSlidesFromApi = Array.isArray(apiHomepage.heroSlides) ? apiHomepage.heroSlides : [];
-      const legacyHeroImagesFromApi = Array.isArray(apiHomepage.heroImages) ? apiHomepage.heroImages : [];
-      const hasConfiguredHero = Boolean(apiHomepage.heroImage || apiHomepage.image ||
-        heroSlidesFromApi.some(slide => typeof slide === 'string' ? slide : slide?.image) ||
-        legacyHeroImagesFromApi.some(slide => typeof slide === 'string' ? slide : slide?.image));
-      setStorefrontHasData(hasConfiguredHero && hasConfiguredValue(apiHomepage));
     }).catch(() => {
       setStoreCategories([]);
-      setStorefrontHasData(true);
     }).finally(() => setStorefrontReady(true));
   }, []);
   useEffect(() => {
@@ -531,8 +513,6 @@ function App() {
       setPanel(view);
   }} onAccount={() => setAuthIntent({ intent: 'account' })} onProfile={() => setPanel('profile')} onLogout={logoutCustomer} customer={customer} count={count} savedCount={wishlist.length} categories={storeCategories} pages={storePages} brand={brand} offers={storeOffers} onSearch={() => { setQuery(''); setPanel('search'); }} />;
   if (!storefrontReady)
-    return <StorefrontSkeleton brand={brand} savedCount={wishlist.length} />;
-  if (!storefrontHasData)
     return <StorefrontSkeleton brand={brand} savedCount={wishlist.length} />;
   return <>
     {storefrontHeader}

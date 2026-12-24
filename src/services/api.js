@@ -1,4 +1,4 @@
-const renderApiBase = 'https://tanurugnew.store';
+const renderApiBase = 'https://basic-darkgray-woodcock-69.hostingersite.com/';
 const storefrontBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '' : renderApiBase);
 const customerBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000' : renderApiBase);
 const storefrontCache = new Map();

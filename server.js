@@ -81,7 +81,7 @@ function getPageMetadata(pathname, storefront = null) {
   return fixed[parts[0]] || { title: `Page Not Found | ${brand}`, description: baseDescription, noindex: true };
 }
 
-export function seoMiddleware(getApiBase = () => 'https://tanurugnew.store') {
+export function seoMiddleware(getApiBase = () => 'https://basic-darkgray-woodcock-69.hostingersite.com/') {
   const metadataCache = new Map();
   return async (req, res, next) => {
     if (req.method !== 'GET' || !req.headers.accept?.includes('text/html')) return next();
