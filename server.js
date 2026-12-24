@@ -193,7 +193,7 @@ export function startProductionServer() {
     '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp',
     '.woff': 'font/woff', '.woff2': 'font/woff2'
   };
-  const seo = seoMiddleware(() => process.env.VITE_API_URL || 'https://api.tanurugs.com');
+  const seo = seoMiddleware(() => process.env.VITE_API_URL || 'https://api.tanurugs.com' || 'https://newrugbackend-production.up.railway.app/') ;
   const server = createServer((req, res) => {
     const deliver = async () => {
       let pathname;
