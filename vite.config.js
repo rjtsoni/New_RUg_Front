@@ -4,7 +4,7 @@ import { seoMiddleware } from './server.js';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const attach = server => {
-    server.middlewares.use(seoMiddleware(() => env.VITE_API_URL || process.env.VITE_API_URL || (mode === 'development' ? 'http://localhost:4000' : 'https://api.tanurugs.com')));
+    server.middlewares.use(seoMiddleware(() => env.VITE_API_URL || process.env.VITE_API_URL || (mode === 'development' ? 'http://localhost:4000' : 'https://tanurugnew.store')));
     server.middlewares.use(translationMiddleware(() => process.env.GOOGLE_TRANSLATE_API_KEY || env.GOOGLE_TRANSLATE_API_KEY));
   };
   const apiProxy = {

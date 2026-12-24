@@ -81,7 +81,7 @@ function getPageMetadata(pathname, storefront = null) {
   return fixed[parts[0]] || { title: `Page Not Found | ${brand}`, description: baseDescription, noindex: true };
 }
 
-export function seoMiddleware(getApiBase = () => 'https://api.tanurugs.com') {
+export function seoMiddleware(getApiBase = () => 'https://tanurugnew.store') {
   const metadataCache = new Map();
   return async (req, res, next) => {
     if (req.method !== 'GET' || !req.headers.accept?.includes('text/html')) return next();
@@ -193,7 +193,7 @@ export function startProductionServer() {
     '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp',
     '.woff': 'font/woff', '.woff2': 'font/woff2'
   };
-  const seo = seoMiddleware(() => process.env.VITE_API_URL || 'https://api.tanurugs.com' || 'https://tanurugnew.store/') ;
+  const seo = seoMiddleware(() => process.env.VITE_API_URL  || 'https://tanurugnew.store/') ;
   const server = createServer((req, res) => {
     const deliver = async () => {
       let pathname;

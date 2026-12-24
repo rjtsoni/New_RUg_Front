@@ -7,7 +7,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const preferredPort = Number(process.env.PORT || 3000);
 const env = {
   ...process.env,
-  SITE_URL: 'https://tanurugs.com',
+  SITE_URL: 'https://tanurugnew.store',
   VITE_API_URL: 'http://localhost:4000'
 };
 const viteCli = path.join(projectRoot, 'node_modules', 'vite', 'bin', 'vite.js');

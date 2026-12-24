@@ -1,4 +1,4 @@
-const renderApiBase = 'https://api.tanurugs.com';
+const renderApiBase = 'https://tanurugnew.store';
 const storefrontBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '' : renderApiBase);
 const customerBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000' : renderApiBase);
 const storefrontCache = new Map();
